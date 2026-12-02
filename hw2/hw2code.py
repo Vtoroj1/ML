@@ -83,6 +83,11 @@ class DecisionTree(ClassifierMixin, BaseEstimator):
         if np.any(list(map(lambda x: x != "real" and x != "categorical", feature_types))):
             raise ValueError("There is unknown feature type")
 
+        self.feature_types = feature_types
+        self.max_depth = max_depth
+        self.min_samples_split = min_samples_split
+        self.min_samples_leaf = min_samples_leaf
+
         self._tree = {}
         self._feature_types = feature_types
         self._max_depth = max_depth
